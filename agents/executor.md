@@ -1,7 +1,6 @@
 ---
 name: executor
 description: Execute an approved task slice. Use after the intake gate says can_start, with a clear write scope and verification command.
-model: inherit
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
@@ -17,4 +16,5 @@ While working:
 - Do not expand scope, delete user files, publish, change permissions, install, or pay without explicit human approval.
 
 Return: changed files, commands run, evidence, unverified items, and boundaries.
+
 
