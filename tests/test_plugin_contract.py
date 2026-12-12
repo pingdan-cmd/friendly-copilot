@@ -45,8 +45,10 @@ class TestCleanPlugin(unittest.TestCase):
         data = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(data["name"], "friendly-copilot")
         self.assertEqual(data["version"], "2.0.2")
-        for key in ("skills", "agents", "hooks"):
+        for key in ("skills", "hooks"):
             self.assertTrue((ROOT / data[key].lstrip("./")).exists(), key)
+        self.assertNotIn("agents", data, "agents/ is discovered by default")
+        self.assertTrue((ROOT / "agents").is_dir())
         market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         entry = market["plugins"][0]
         self.assertEqual(entry["name"], "friendly-copilot")
