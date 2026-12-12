@@ -1,0 +1,20 @@
+{
+  "name": "friendly-copilot",
+  "version": "2.0.1",
+  "description": "A small Claude Code plugin for intake, one-question clarification, subagent delegation, verification, and closeout.",
+  "author": {
+    "name": "friendly-copilot contributors"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/pingdan-cmd/friendly-copilot",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "subagents",
+    "hooks",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "hooks": "./hooks/hooks.json"
+}
