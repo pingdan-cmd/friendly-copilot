@@ -25,13 +25,42 @@ def run(script: str, payload: dict | None = None, args: list[str] | None = None)
     return proc
 
 
+def frontmatter(path: Path) -> dict:
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        return {}
+    end = text.find("\n---", 4)
+    if end < 0:
+        return {}
+    data = {}
+    for line in text[4:end].splitlines():
+        if ":" in line:
+            key, value = line.split(":", 1)
+            data[key.strip()] = value.strip()
+    return data
+
+
 class TestCleanPlugin(unittest.TestCase):
     def test_manifest(self):
         data = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(data["name"], "friendly-copilot")
-        self.assertEqual(data["version"], "2.0.1")
+        self.assertEqual(data["version"], "2.0.2")
         for key in ("skills", "agents", "hooks"):
             self.assertTrue((ROOT / data[key].lstrip("./")).exists(), key)
+        market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        entry = market["plugins"][0]
+        self.assertEqual(entry["name"], "friendly-copilot")
+        self.assertEqual(entry["version"], "2.0.2")
+        self.assertEqual(entry["source"], "./")
+
+    def test_all_skills(self):
+        skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
+        self.assertEqual(len(skills), 14)
+        self.assertIn("using-friendly-copilot", [p.name for p in skills])
+        for path in skills:
+            meta = frontmatter(path / "SKILL.md")
+            self.assertEqual(meta.get("name"), path.name)
+            self.assertTrue(meta.get("description", "").startswith("Use "), path.name)
 
     def test_hooks_contract(self):
         data = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))
@@ -50,6 +79,7 @@ class TestCleanPlugin(unittest.TestCase):
         text = data["hookSpecificOutput"]["additionalContext"]
         self.assertIn("Claude Code", text)
         self.assertIn("子智能体", text)
+        self.assertIn("using-friendly-copilot", text)
         self.assertIn("不内置知识库", text)
 
     def test_user_prompt_short_and_normal(self):

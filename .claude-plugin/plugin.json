@@ -1,7 +1,7 @@
 {
   "name": "friendly-copilot",
-  "version": "2.0.1",
-  "description": "A small Claude Code plugin for intake, one-question clarification, subagent delegation, verification, and closeout.",
+  "version": "2.0.2",
+  "description": "A Claude Code plugin with 14 composable skills for brainstorming, planning, subagent execution, TDD, debugging, review and verification.",
   "author": {
     "name": "friendly-copilot contributors"
   },

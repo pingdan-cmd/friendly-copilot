@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2 — 2026-12-12
+
+- Added `using-friendly-copilot` as the entry skill and 13 composable sub-skills.
+- Covered brainstorming, planning, plan execution, subagent-driven development, parallel dispatch, TDD, debugging, verification, code review, worktrees, branch finishing and skill authoring.
+- SessionStart now checks skills before acting.
+- README now documents the full skill set.
+
 ## 2.0.1 — 2026-12-12
 
 - Public packaging cleanup.
