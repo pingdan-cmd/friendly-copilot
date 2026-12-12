@@ -4,8 +4,10 @@
 
 - Added `using-friendly-copilot` as the entry skill and 13 composable sub-skills.
 - Covered brainstorming, planning, plan execution, subagent-driven development, parallel dispatch, TDD, debugging, verification, code review, worktrees, branch finishing and skill authoring.
+- Added `.claude-plugin/marketplace.json` for direct `/plugin marketplace add` installation.
 - SessionStart now checks skills before acting.
 - README now documents the full skill set.
+- Validated with Claude Code 2.1.346; installed from the public GitHub marketplace in an isolated profile.
 
 ## 2.0.1 — 2026-12-12
 

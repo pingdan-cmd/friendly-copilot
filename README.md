@@ -35,6 +35,7 @@ Skills auto-trigger from their descriptions. You can also invoke the entry skill
 ```text
 .claude-plugin/plugin.json
 .claude-plugin/marketplace.json
+.claude-plugin/icon.png
 skills/using-friendly-copilot/SKILL.md
 skills/brainstorming/SKILL.md
 skills/writing-plans/SKILL.md

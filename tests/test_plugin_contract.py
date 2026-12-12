@@ -54,6 +54,10 @@ class TestCleanPlugin(unittest.TestCase):
         self.assertEqual(entry["name"], "friendly-copilot")
         self.assertEqual(entry["version"], "2.0.2")
         self.assertEqual(entry["source"], "./")
+        icon = ROOT / ".claude-plugin" / "icon.png"
+        self.assertTrue(icon.is_file())
+        self.assertLess(icon.stat().st_size, 2 * 1024 * 1024)
+        self.assertEqual(icon.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
 
     def test_agents(self):
         agents = sorted((ROOT / "agents").glob("*.md"))
