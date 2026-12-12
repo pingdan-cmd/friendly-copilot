@@ -53,6 +53,16 @@ class TestCleanPlugin(unittest.TestCase):
         self.assertEqual(entry["version"], "2.0.2")
         self.assertEqual(entry["source"], "./")
 
+    def test_agents(self):
+        agents = sorted((ROOT / "agents").glob("*.md"))
+        self.assertEqual([p.stem for p in agents], ["executor", "intake", "verifier"])
+        allowed = {"name", "description", "model", "tools", "color"}
+        for path in agents:
+            meta = frontmatter(path)
+            self.assertEqual(meta.get("name"), path.stem)
+            self.assertTrue(meta.get("description"))
+            self.assertFalse(set(meta) - allowed, (path.name, set(meta) - allowed))
+
     def test_all_skills(self):
         skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
         self.assertEqual(len(skills), 14)
